@@ -1,0 +1,24 @@
+# generated decks / outputs
+out/
+runs/
+post1/
+*.out
+*.rst
+*.db
+*.rdb
+*.esav
+*.full
+*.r001
+*.DSP*
+*.mechdb
+
+# python
+__pycache__/
+*.pyc
+
+# os
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
