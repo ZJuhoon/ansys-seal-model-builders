@@ -142,3 +142,24 @@ pass the directory on the command line. No absolute paths are hard-coded.
 > `./runs/preload_sweep` (or `./runs/...`) and `./out/...` relative roots and a local
 > `core.step`. The STEP geometry, solver databases and result media stay out of this repository,
 > as before.
+
+### `builders/leak_3d/` — 3D first-leak pipeline (Leak10 study)
+
+The scripts behind the 2026-12-19 3D first-leak estimate (≈ 31 400 cycles at 10 200 N).
+
+| File | Role |
+|---|---|
+| `h14.py`, `h28.py`, `h30.py`, `h40.py`, `h80.py` | 360° solid generators for each wear depth (SOLID185 + CONTA174, 32 sectors, 0.12 mm cuts) |
+| `ray.py` | narrow-strip radial gap between the deformed shaft surface and the lip surface at the same angle |
+| `paths.py` | chains the three ring gaps in series; a path counts only if it is open end-to-end |
+| `phase_flow.py`, `leak_physics.py` | LSR 4370 rheology and film-flow relations |
+| `cycle_leak.py` | leak transport over a complete working cycle (rotation / injection / retraction / rest) |
+| `flow.py` | separate integration of the cut under static pressure |
+| `check.py`, `rolling.py` | whole-element screening and the rolling 1 000-cycle cumulative alarm |
+| `results.py`, `rplot.py`, `dpost.py` | result tables and figures |
+| `geometry.py`, `post.py`, `plot.inp` | shared STEP parsing, post-processing and plot deck |
+| `GF30_biso.py` | glass-filled variant check (`GF30/`) |
+
+`plot.inp` and the remaining helper scripts (`dlife.py`, `extend.py`, `restore.py`,
+`forcecheck.py`, …) are included as used. The raw result databases, `core.step` and the per-wear
+ANSYS images are not committed — the companion data repository carries the reports and tables.
