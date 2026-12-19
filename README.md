@@ -1,7 +1,7 @@
 # ANSYS Seal FEA — Model Builders & Result Parsers
 
-Parametric **APDL deck generators** and **output parsers** for axisymmetric seal contact analysis:
-a three-ring V-packing sealing a reciprocating shaft against medium pressure.
+Parametric **APDL deck generators** and **output parsers** for axisymmetric and 3D seal contact
+analysis: a three-ring V-packing sealing a reciprocating shaft against medium pressure.
 
 ## Why this exists
 
@@ -109,3 +109,36 @@ pass the directory on the command line. No absolute paths are hard-coded.
 - Wear is applied as a prescribed depth on the lip band, not as a coupled wear–contact evolution.
 - Nothing here is validated against bench measurements; the companion repositories state the
   evidence level of each result.
+
+---
+
+## Added 2026-12-18 — 3D solid generator and preload-sweep study scripts
+
+### `builders/three_d/` — 360° solid model from the STEP seal core
+
+| File | Role |
+|---|---|
+| `geometry.py` | reads `core.step` (`MANIFOLD_SOLID_BREP` entities) and extracts the ring cross-section profiles |
+| `split32.py` / `nominal32.py` | 360° solid generator with a circumferential cut (20 µm interference vs nominal Ø22 bore), `SOLID185 + CONTA174/TARGE170` |
+| `solid32.py` | same without the cut (contrast) |
+| `full36.py` | finer-mesh, different seating path variant |
+| `test3d.py` | small test generator |
+| `post.py` | reads `solve.out`, contact-pressure `press.csv`, exports per-sector / per-element results |
+| `angles.py`, `sector.py` | sector selection and angle mapping |
+| `compare.py`, `report.py`, `package.py`, `audit.py` | 2D-vs-3D comparison, report/atlas, packaging, audit |
+| `plot.inp`, `validation.txt` | plotting deck and the validation record |
+
+### `builders/preload_sweep/` — radial-pressure optimisation study
+
+| File | Role |
+|---|---|
+| `analysis.py` | reads every load-step result, builds the pressure / stroke / band tables and the wear interpolation |
+| `evidence.py` | selection check and figures (26 MPa candidate, 10,200 N direct re-check) |
+| `weekly_check.py`, `checkhigh.py` | adjustment-interval check and high-load extrapolation |
+| `review.py` | re-review of selected cases |
+| `180006.csv` | disc-spring force–stroke curve used for the sweep |
+
+> These scripts are written for the research workflow rather than as a general CLI: they expect
+> `./runs/preload_sweep` (or `./runs/...`) and `./out/...` relative roots and a local
+> `core.step`. The STEP geometry, solver databases and result media stay out of this repository,
+> as before.

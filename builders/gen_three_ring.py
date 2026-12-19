@@ -116,11 +116,11 @@ def build_inp(tag, disp):
     # gland / rear actual UY probe
     o += ["cmsel,s,N_glnd,node", "nsort,uy,,1",
           "*GET,gymax,SORT,0,MAX", "*GET,gymin,SORT,0,MIN",
-          "*CFOPEN,E:/SealFEA_Workspace/v55/verify/three_ring/%s_glnd,txt" % tag,
+          "*CFOPEN,./runs/verify/three_ring/%s_glnd,txt" % tag,
           "*VWRITE,gymax,gymin", "(2E14.5)", "*CFCLOS", "allsel,all",
           "cmsel,s,N_rear,node", "nsort,uy,,1",
           "*GET,rymax,SORT,0,MAX", "*GET,rymin,SORT,0,MIN",
-          "*CFOPEN,E:/SealFEA_Workspace/v55/verify/three_ring/%s_rear,txt" % tag,
+          "*CFOPEN,./runs/verify/three_ring/%s_rear,txt" % tag,
           "*VWRITE,rymax,rymin", "(2E14.5)", "*CFCLOS", "allsel,all"]
     # global connectivity + coords for parser
     o += ["nlist,all", "elist,all,all"]
@@ -138,7 +138,7 @@ def build_inp(tag, disp):
         o.append("asel,s,area,,%d$nsla,s,1" % ai)
         o.append("nsort,ux,,1$*GET,uxmin,SORT,0,MIN$*GET,uxmax,SORT,0,MAX")
         o.append("nsort,uy,,1$*GET,uymin,SORT,0,MIN$*GET,uymax,SORT,0,MAX")
-        o.append("*CFOPEN,E:/SealFEA_Workspace/v55/verify/three_ring/%s_%s,txt" % (tag,rlab))
+        o.append("*CFOPEN,./runs/verify/three_ring/%s_%s,txt" % (tag,rlab))
         o.append("*VWRITE,uxmin,uxmax,uymin,uymax")
         o.append("(4E14.5)")
         o.append("*CFCLOS")

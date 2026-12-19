@@ -120,7 +120,7 @@ def build_inp(tag, disp):
     o.append("asel,s,area,,1$nsla,s,1")
     o.append("nsort,ux,,1$*GET,uxmin,SORT,0,MIN$*GET,uxmax,SORT,0,MAX")
     o.append("nsort,uy,,1$*GET,uymin,SORT,0,MIN$*GET,uymax,SORT,0,MAX")
-    o.append("*CFOPEN,E:/SealFEA_Workspace/v55/verify/wear/%s_ring,txt" % tag)
+    o.append("*CFOPEN,./runs/verify/wear/%s_ring,txt" % tag)
     o.append("*VWRITE,uxmin,uxmax,uymin,uymax")
     o.append("(4E14.5)")
     o.append("*CFCLOS")
